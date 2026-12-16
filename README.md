@@ -1,0 +1,123 @@
+# MCP Server
+
+Servidor desenvolvido em TypeScript que permite conectar assistentes de inteligência artificial a ferramentas, APIs e bancos de dados utilizando o Model Context Protocol (MCP).
+
+## Sobre o projeto
+
+O objetivo deste projeto é permitir que uma IA utilize ferramentas externas de maneira organizada e segura.
+
+Por exemplo, podemos permitir que um assistente consulte informações de uma API, pesquise registros em um banco de dados ou execute operações específicas.
+
+## Tecnologias
+
+- Node.js
+- TypeScript
+- Model Context Protocol (MCP)
+- Zod
+- PostgreSQL
+- Docker
+
+## Funcionalidades
+
+- [ ] Criar servidor MCP.
+- [ ] Disponibilizar ferramentas para assistentes de IA.
+- [ ] Validar parâmetros com Zod.
+- [ ] Integrar com APIs externas.
+- [ ] Conectar ao PostgreSQL.
+- [ ] Consultar e manipular dados.
+- [ ] Implementar controle de acesso.
+- [ ] Registrar logs das operações.
+- [ ] Criar testes automatizados.
+
+## Estrutura do projeto
+
+```text
+mcp-server/
+├── src/
+│   ├── tools/
+│   ├── services/
+│   ├── database/
+│   └── index.ts
+├── .env
+├── .gitignore
+├── package.json
+├── tsconfig.json
+└── README.md
+```
+
+## Arquitetura
+
+O projeto utiliza **Clean Architecture**, combinada com princípios da **Arquitetura Hexagonal (Ports & Adapters)** e dos princípios **SOLID**.
+
+O objetivo é manter o código organizado, desacoplado e fácil de evoluir, separando as regras de negócio dos detalhes técnicos, como banco de dados, APIs externas e protocolo MCP.
+
+### Organização das camadas
+
+**Domain (Domínio)**
+
+Responsável pelas regras centrais do negócio. Contém entidades, objetos de valor, contratos e exceções. Não possui dependências de frameworks ou tecnologias externas.
+
+**Application (Aplicação)**
+
+Contém os casos de uso da aplicação (Use Cases), responsáveis por executar as operações do sistema. Coordena as regras de negócio e depende de abstrações, não de implementações específicas.
+
+**Infrastructure (Infraestrutura)**
+
+Responsável pelas integrações técnicas, como servidor MCP, banco de dados, APIs externas, logs e configurações. Implementa os contratos definidos pelas camadas internas.
+
+**Main (Inicialização)**
+
+Responsável por configurar as dependências, realizar a injeção de dependências e inicializar a aplicação.
+
+### Princípios e boas práticas
+
+- **SOLID:** aplicação dos cinco princípios para melhorar a organização, manutenção e extensibilidade do código.
+- **Dependency Inversion:** as regras de negócio dependem de abstrações, não de implementações concretas.
+- **Separation of Concerns:** cada camada possui responsabilidades bem definidas.
+- **Ports & Adapters:** integrações externas são isoladas do núcleo da aplicação.
+- **Testabilidade:** os casos de uso podem ser testados independentemente de infraestrutura.
+
+### Fluxo de execução
+
+Uma solicitação recebida pelo servidor MCP passa pelo adapter de entrada, que aciona o caso de uso correspondente. A aplicação executa as regras de negócio e utiliza os adapters de saída quando precisa acessar recursos externos.
+
+O resultado retorna ao cliente MCP pelo mesmo fluxo.
+
+### Benefícios da arquitetura
+
+- Baixo acoplamento entre componentes.
+- Facilidade para substituir tecnologias e integrações.
+- Melhor organização e manutenção do código.
+- Testes independentes das implementações externas.
+- Facilidade para adicionar novas ferramentas e funcionalidades.
+
+
+
+## Instalação
+
+Clone o repositório:
+
+```bash
+git clone URL_DO_REPOSITORIO
+cd mcp-server
+```
+
+Instale as dependências:
+
+```bash
+npm install
+```
+
+Execute em desenvolvimento:
+
+```bash
+npm run dev
+```
+
+## Objetivo
+
+Construir um servidor MCP funcional, organizado e escalável, demonstrando na prática a integração entre TypeScript, inteligência artificial, APIs e bancos de dados.
+
+## Status
+
+Em desenvolvimento.

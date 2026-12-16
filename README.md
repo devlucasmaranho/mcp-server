@@ -19,8 +19,8 @@ Por exemplo, podemos permitir que um assistente consulte informações de uma AP
 
 ## Funcionalidades
 
-- [ ] Criar servidor MCP.
-- [ ] Disponibilizar ferramentas para assistentes de IA.
+- [x] Criar servidor MCP.
+- [x] Disponibilizar ferramentas para assistentes de IA.
 - [ ] Validar parâmetros com Zod.
 - [ ] Integrar com APIs externas.
 - [ ] Conectar ao PostgreSQL.
@@ -34,10 +34,23 @@ Por exemplo, podemos permitir que um assistente consulte informações de uma AP
 ```text
 mcp-server/
 ├── src/
-│   ├── tools/
-│   ├── services/
-│   ├── database/
-│   └── index.ts
+│   ├── application/
+│   │   └── use-cases/
+│   ├── domain/
+│   ├── infrastructure/
+│   │   ├── config/
+│   │   ├── database/
+│   │   ├── external-apis/
+│   │   ├── logger/
+│   │   └── mcp/
+│   │       ├── tools/
+│   │       │   └── greet.tool.ts
+│   │       └── transports/
+│   ├── main/
+│   │   └── server.ts
+│   ├── shared/
+│   └── main.ts
+├── tests/
 ├── .env
 ├── .gitignore
 ├── package.json
@@ -135,6 +148,45 @@ Execute em desenvolvimento:
 
 ```bash
 npm run dev
+```
+
+## Testando com o MCP Inspector
+
+Para testar o servidor localmente via STDIO, execute o MCP Inspector na raiz do projeto (não é necessário rodar `npm run dev` em paralelo em outro terminal):
+
+```bash
+npx @modelcontextprotocol/inspector
+```
+
+Na interface que abrir no navegador, clique em **Add Servers** e preencha:
+
+* **Server ID:** `mcp-server`
+* **Transport:** `stdio (local process)`
+* **Command:** `npm`
+* **Arguments:** (um por linha)
+
+  ```text
+  run
+  dev
+  ```
+* **Working directory:** caminho completo da pasta `mcp-server` (ou deixe `(inherit)` se abriu o Inspector na raiz do projeto)
+
+Após adicionar e conectar o servidor:
+
+1. Vá até a seção **Tools** e clique em **List Tools**.
+2. Selecione a ferramenta `greet`.
+3. Execute com o argumento:
+
+```json
+{
+  "name": "Lucas"
+}
+```
+
+Resultado esperado:
+
+```text
+Olá, Lucas! Seja bem-vindo ao MCP Server.
 ```
 
 ## Objetivo

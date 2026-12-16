@@ -1,11 +1,10 @@
+export interface ToolContent {
+  type: "text";
+  text: string;
+}
 
 export interface GreetingToolInterface {
   execute(input: { name: string }): Promise<{
-    content: Array<{
-      type: "text";
-      text: string;
-    }>;
+    content: ToolContent[];
   }>;
 }
-
-

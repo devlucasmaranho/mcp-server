@@ -91,7 +91,30 @@ O resultado retorna ao cliente MCP pelo mesmo fluxo.
 - Testes independentes das implementações externas.
 - Facilidade para adicionar novas ferramentas e funcionalidades.
 
+## Referências e Documentação
 
+Documentações oficiais e materiais utilizados como referência durante o desenvolvimento do projeto.
+
+### Model Context Protocol (MCP)
+
+- [MCP Official Documentation](https://modelcontextprotocol.io/docs/getting-started/intro) — Documentação oficial do protocolo.
+- [MCP TypeScript SDK](https://ts.sdk.modelcontextprotocol.io/v2/) — Documentação do SDK oficial para TypeScript.
+- [MCP TypeScript SDK - GitHub](https://github.com/modelcontextprotocol/typescript-sdk) — Código-fonte e exemplos oficiais.
+- [MCP Server Concepts](https://modelcontextprotocol.io/docs/learn/server-concepts) — Conceitos sobre servidores MCP.
+
+### Arquitetura de Software
+
+- [Clean Architecture](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html) — Conceitos da Clean Architecture.
+- [SOLID Principles](https://en.wikipedia.org/wiki/SOLID) — Princípios de design orientado a objetos.
+- [Hexagonal Architecture](https://alistair.cockburn.us/hexagonal-architecture/) — Arquitetura Hexagonal (Ports & Adapters).
+
+### Tecnologias
+
+- [Node.js](https://nodejs.org/docs/latest/api/) — Documentação do Node.js.
+- [TypeScript](https://www.typescriptlang.org/docs/) — Documentação oficial do TypeScript.
+- [Zod](https://zod.dev/) — Validação e definição de schemas.
+- [Docker](https://docs.docker.com/) — Documentação do Docker.
+- [PostgreSQL](https://www.postgresql.org/docs/) — Documentação do PostgreSQL.
 
 ## Instalação
 

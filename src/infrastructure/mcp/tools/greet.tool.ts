@@ -1,14 +1,11 @@
-
+import type { McpServer } from "@modelcontextprotocol/server";
 import * as z from "zod/v4";
-
 import { GreetUseCase } from "../../../application/use-cases/greet.use-case.js";
 
 export class GreetTool {
-  constructor(
-    private readonly greetUseCase: GreetUseCase,
-  ) {}
+  constructor(private readonly greetUseCase: GreetUseCase) {}
 
-  register(server: import("@modelcontextprotocol/server").McpServer) {
+  register(server: McpServer) {
     server.registerTool(
       "greet",
       {
@@ -34,9 +31,10 @@ export class GreetTool {
             content: [
               {
                 type: "text",
-                text: error instanceof Error
-                  ? error.message
-                  : "Erro ao gerar saudação.",
+                text:
+                  error instanceof Error
+                    ? error.message
+                    : "Erro ao gerar saudação.",
               },
             ],
             isError: true,
